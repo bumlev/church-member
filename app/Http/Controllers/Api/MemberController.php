@@ -20,6 +20,12 @@ use App\Services\FacultyService;
 use App\Http\Requests\CheckMemberAgeRequest;
 use App\Http\Requests\CheckMemberExistsRequest;
 use App\Http\Requests\FilterMemberRequest;
+use App\Http\Requests\StoreChurchResponsibilityRequest;
+use App\Http\Requests\StoreEducationRequest;
+use App\Http\Requests\StoreFacultyRequest;
+use App\Http\Requests\StoreOccupationRequest;
+use App\Http\Requests\StoreSpiritualGiftRequest;
+use App\Http\Requests\StoreTalentRequest;
 use App\Http\Requests\StoreMemberRequest;
 use App\Http\Requests\UpdateMemberRequest;
 use App\Models\Member;
@@ -156,6 +162,48 @@ class MemberController extends Controller
             $this->spiritualGiftService->getAll()
         )->response()->setStatusCode(ResponseAlias::HTTP_OK);
     }
+
+    // ── Member form data: add a new lookup value ────────────────────────────
+
+    public function storeOccupation(StoreOccupationRequest $request): JsonResponse
+    {
+        return (new OccupationResource(
+            $this->occupationService->create($request->validated())
+        ))->response()->setStatusCode(ResponseAlias::HTTP_CREATED);
+    }
+
+    public function storeTalent(StoreTalentRequest $request): JsonResponse
+    {
+        return (new TalentResource(
+            $this->talentService->create($request->validated())
+        ))->response()->setStatusCode(ResponseAlias::HTTP_CREATED);
+    }
+
+    public function storeSpiritualGift(StoreSpiritualGiftRequest $request): JsonResponse
+    {
+        return (new SpiritualGiftResource(
+            $this->spiritualGiftService->create($request->validated())
+        ))->response()->setStatusCode(ResponseAlias::HTTP_CREATED);
+    }
+
+    public function storeEducation(StoreEducationRequest $request): JsonResponse
+    {
+        return (new EducationResource(
+            $this->educationService->create($request->validated())
+        ))->response()->setStatusCode(ResponseAlias::HTTP_CREATED);
+    }
+
+    public function storeFaculty(StoreFacultyRequest $request, Education $education): JsonResponse
+    {
+        return (new FacultyResource(
+            $this->facultyService->create($education, $request->validated())
+        ))->response()->setStatusCode(ResponseAlias::HTTP_CREATED);
+    }
+
+    public function storeChurchResponsibility(StoreChurchResponsibilityRequest $request, Department $department): JsonResponse
+    {
+        return (new ChurchResponsibilityResource(
+            $this->churchResponsibilityService->create($department, $request->validated())
+        ))->response()->setStatusCode(ResponseAlias::HTTP_CREATED);
+    }
 }
-
-

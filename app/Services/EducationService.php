@@ -15,5 +15,13 @@ class EducationService
     {
         return Education::orderBy('name')->get();
     }
-}
 
+    /**
+     * Create a new education level.
+     * Used by the "add" option on the member registration form.
+     */
+    public static function create(array $data): Education
+    {
+        return Education::create(['name' => trim($data['name'])]);
+    }
+}
