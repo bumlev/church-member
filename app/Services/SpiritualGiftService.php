@@ -15,4 +15,13 @@ class SpiritualGiftService
     {
         return SpiritualGift::orderBy('name')->get();
     }
+
+    /**
+     * Create a new spiritual gift.
+     * Used by the "add" option on the member registration form.
+     */
+    public static function create(array $data): SpiritualGift
+    {
+        return SpiritualGift::create(['name' => trim($data['name'])]);
+    }
 }

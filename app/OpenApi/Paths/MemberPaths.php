@@ -6,7 +6,7 @@ use OpenApi\Attributes as OA;
 
 /**
  * Swagger documentation for Member form-data endpoints.
- * Each method documents exactly one endpoint (one PathItem + one Get).
+ * Each method documents exactly one endpoint (one PathItem + one Get), plus a Post on the same path where values can be added.
  * This class is never instantiated at runtime.
  */
 class MemberPaths
@@ -847,6 +847,50 @@ class MemberPaths
     )]
     public function occupations(): void {}
 
+    #[OA\Post(
+        path: '/members/occupations',
+        description: 'Adds a new occupation to the list used by the occupation multi-select on the member registration form. Names are trimmed and compared without case, so an existing value cannot be added twice.',
+        summary: 'Add a occupation',
+        security: [['sanctum' => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['name'],
+                properties: [
+                    new OA\Property(property: 'name', type: 'string', example: 'Teacher', maxLength: 100),
+                ]
+            )
+        ),
+        tags: ['Member Form Data'],
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: 'The occupation was created',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'data', ref: '#/components/schemas/OccupationResource'),
+                    ]
+                )
+            ),
+            new OA\Response(response: 401, description: 'Unauthenticated'),
+            new OA\Response(
+                response: 422,
+                description: 'Validation error: name missing, longer than 100 characters, or already exists',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'message', type: 'string', example: 'This occupation already exists.'),
+                        new OA\Property(
+                            property: 'errors',
+                            type: 'object',
+                            example: ['name' => ['This occupation already exists.']]
+                        ),
+                    ]
+                )
+            ),
+        ]
+    )]
+    public function storeOccupation(): void {}
+
     // ── Talents ──────────────────────────────────────────────────────────────
     #[OA\PathItem(path: '/members/talents')]
     #[OA\Get(
@@ -873,6 +917,50 @@ class MemberPaths
         ]
     )]
     public function talents(): void {}
+
+    #[OA\Post(
+        path: '/members/talents',
+        description: 'Adds a new talent to the list used by the talent multi-select on the member registration form. Names are trimmed and compared without case, so an existing value cannot be added twice.',
+        summary: 'Add a talent',
+        security: [['sanctum' => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['name'],
+                properties: [
+                    new OA\Property(property: 'name', type: 'string', example: 'Singing', maxLength: 100),
+                ]
+            )
+        ),
+        tags: ['Member Form Data'],
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: 'The talent was created',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'data', ref: '#/components/schemas/TalentResource'),
+                    ]
+                )
+            ),
+            new OA\Response(response: 401, description: 'Unauthenticated'),
+            new OA\Response(
+                response: 422,
+                description: 'Validation error: name missing, longer than 100 characters, or already exists',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'message', type: 'string', example: 'This talent already exists.'),
+                        new OA\Property(
+                            property: 'errors',
+                            type: 'object',
+                            example: ['name' => ['This talent already exists.']]
+                        ),
+                    ]
+                )
+            ),
+        ]
+    )]
+    public function storeTalent(): void {}
 
     // ── Spiritual gifts ──────────────────────────────────────────────────────
     #[OA\PathItem(path: '/members/spiritual-gifts')]
@@ -901,6 +989,50 @@ class MemberPaths
     )]
     public function spiritualGifts(): void {}
 
+    #[OA\Post(
+        path: '/members/spiritual-gifts',
+        description: 'Adds a new spiritual gift to the list used by the spiritual gift multi-select on the member registration form. Names are trimmed and compared without case, so an existing value cannot be added twice.',
+        summary: 'Add a spiritual gift',
+        security: [['sanctum' => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['name'],
+                properties: [
+                    new OA\Property(property: 'name', type: 'string', example: 'Teaching', maxLength: 100),
+                ]
+            )
+        ),
+        tags: ['Member Form Data'],
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: 'The spiritual gift was created',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'data', ref: '#/components/schemas/SpiritualGiftResource'),
+                    ]
+                )
+            ),
+            new OA\Response(response: 401, description: 'Unauthenticated'),
+            new OA\Response(
+                response: 422,
+                description: 'Validation error: name missing, longer than 100 characters, or already exists',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'message', type: 'string', example: 'This spiritual gift already exists.'),
+                        new OA\Property(
+                            property: 'errors',
+                            type: 'object',
+                            example: ['name' => ['This spiritual gift already exists.']]
+                        ),
+                    ]
+                )
+            ),
+        ]
+    )]
+    public function storeSpiritualGift(): void {}
+
     // ── Educations ───────────────────────────────────────────────────────────
     #[OA\PathItem(path: '/members/educations')]
     #[OA\Get(
@@ -927,6 +1059,50 @@ class MemberPaths
         ]
     )]
     public function educations(): void {}
+
+    #[OA\Post(
+        path: '/members/educations',
+        description: 'Adds a new education level to the list used by the education dropdown on the member registration form. Names are trimmed and compared without case, so an existing value cannot be added twice.',
+        summary: 'Add a education level',
+        security: [['sanctum' => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['name'],
+                properties: [
+                    new OA\Property(property: 'name', type: 'string', example: 'Masters', maxLength: 100),
+                ]
+            )
+        ),
+        tags: ['Member Form Data'],
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: 'The education level was created',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'data', ref: '#/components/schemas/EducationResource'),
+                    ]
+                )
+            ),
+            new OA\Response(response: 401, description: 'Unauthenticated'),
+            new OA\Response(
+                response: 422,
+                description: 'Validation error: name missing, longer than 100 characters, or already exists',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'message', type: 'string', example: 'This education level already exists.'),
+                        new OA\Property(
+                            property: 'errors',
+                            type: 'object',
+                            example: ['name' => ['This education level already exists.']]
+                        ),
+                    ]
+                )
+            ),
+        ]
+    )]
+    public function storeEducation(): void {}
 
     // ── Faculties (scoped to an education level) ────────────────────────────
     #[OA\PathItem(path: '/members/educations/{education}/faculties')]
@@ -973,6 +1149,68 @@ class MemberPaths
     )]
     public function faculties(): void {}
 
+    #[OA\Post(
+        path: '/members/educations/{education}/faculties',
+        description: 'Adds a faculty to the given education level. If a faculty with the same name already exists under another education level, that faculty is reused and only linked to this level. Returns 422 if the faculty is already linked to this education level.',
+        summary: 'Add a faculty',
+        security: [['sanctum' => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['name'],
+                properties: [
+                    new OA\Property(property: 'name', type: 'string', example: 'Faculty of Engineering', maxLength: 100),
+                ]
+            )
+        ),
+        tags: ['Member Form Data'],
+        parameters: [
+            new OA\Parameter(
+                name: 'education',
+                description: 'The ID of the education level',
+                in: 'path',
+                required: true,
+                schema: new OA\Schema(type: 'integer', example: 3)
+            ),
+        ],
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: 'The faculty was created',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'data', ref: '#/components/schemas/FacultyResource'),
+                    ]
+                )
+            ),
+            new OA\Response(response: 401, description: 'Unauthenticated'),
+            new OA\Response(
+                response: 404,
+                description: 'Education not found',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'message', type: 'string', example: 'No query results for model [App\\Models\\Education] 99'),
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 422,
+                description: 'Validation error: name missing, longer than 100 characters, or already exists',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'message', type: 'string', example: 'This faculty already exists.'),
+                        new OA\Property(
+                            property: 'errors',
+                            type: 'object',
+                            example: ['name' => ['This faculty already exists.']]
+                        ),
+                    ]
+                )
+            ),
+        ]
+    )]
+    public function storeFaculty(): void {}
+
     // ── Church responsibilities (scoped to a department) ────────────────────
     #[OA\PathItem(path: '/members/departments/{department}/church-responsibilities')]
     #[OA\Get(
@@ -1017,6 +1255,68 @@ class MemberPaths
         ]
     )]
     public function churchResponsibilities(): void {}
+
+    #[OA\Post(
+        path: '/members/departments/{department}/church-responsibilities',
+        description: 'Adds a church responsibility to the given department. The name must be unique within that department; the same name may exist under another department.',
+        summary: 'Add a church responsibility',
+        security: [['sanctum' => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['name'],
+                properties: [
+                    new OA\Property(property: 'name', type: 'string', example: 'Choir Leader', maxLength: 100),
+                ]
+            )
+        ),
+        tags: ['Member Form Data'],
+        parameters: [
+            new OA\Parameter(
+                name: 'department',
+                description: 'The ID of the department',
+                in: 'path',
+                required: true,
+                schema: new OA\Schema(type: 'integer', example: 1)
+            ),
+        ],
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: 'The church responsibility was created',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'data', ref: '#/components/schemas/ChurchResponsibilityResource'),
+                    ]
+                )
+            ),
+            new OA\Response(response: 401, description: 'Unauthenticated'),
+            new OA\Response(
+                response: 404,
+                description: 'Department not found',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'message', type: 'string', example: 'No query results for model [App\\Models\\Department] 99'),
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 422,
+                description: 'Validation error: name missing, longer than 100 characters, or already exists',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'message', type: 'string', example: 'This church responsibility already exists.'),
+                        new OA\Property(
+                            property: 'errors',
+                            type: 'object',
+                            example: ['name' => ['This church responsibility already exists.']]
+                        ),
+                    ]
+                )
+            ),
+        ]
+    )]
+    public function storeChurchResponsibility(): void {}
 
     // ── Departments ──────────────────────────────────────────────────────────
     #[OA\PathItem(path: '/members/departments')]

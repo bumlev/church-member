@@ -15,4 +15,13 @@ class TalentService
     {
         return Talent::orderBy('name')->get();
     }
+
+    /**
+     * Create a new talent.
+     * Used by the "add" option on the member registration form.
+     */
+    public static function create(array $data): Talent
+    {
+        return Talent::create(['name' => trim($data['name'])]);
+    }
 }

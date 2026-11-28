@@ -24,6 +24,14 @@ class DepartmentSeeder extends Seeder
             ['name' => 'EVANGELISM'],
             ['name' => 'MINISTRY'],
             ['name' => 'DISCIPLESHIP'],
+            // Added later. Keep them after the original seven so the hard-coded
+            // department IDs 1-7 in ChurchResponsibilitySeeder stay valid.
+            ['name' => 'MOTHERS'],
+            ['name' => 'CHILDREN'],
+            ['name' => 'FATHERS'],
+            ['name' => 'YOUTH'],
+            ['name' => 'INTERCESSION'],
+            ['name' => 'RESOURCE MOBILIZATION'],
         ]);
     }
 }

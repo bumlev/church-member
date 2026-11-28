@@ -54,6 +54,14 @@ Route::prefix('v1')->group(function () {
             Route::get('departments',    [MemberController::class, 'departments']);
             Route::get('educations/{education}/faculties', [MemberController::class, 'faculties']);
             Route::get('departments/{department}/church-responsibilities', [MemberController::class, 'churchResponsibilities']);
+
+            // ── Member form data: add a new lookup value ────────────────────
+            Route::post('occupations',     [MemberController::class, 'storeOccupation']);
+            Route::post('talents',         [MemberController::class, 'storeTalent']);
+            Route::post('spiritual-gifts', [MemberController::class, 'storeSpiritualGift']);
+            Route::post('educations',      [MemberController::class, 'storeEducation']);
+            Route::post('educations/{education}/faculties', [MemberController::class, 'storeFaculty']);
+            Route::post('departments/{department}/church-responsibilities', [MemberController::class, 'storeChurchResponsibility']);
         });
 
         // ── Member resource (index, store, show, update, destroy) ──────────
